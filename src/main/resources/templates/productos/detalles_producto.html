@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>InkaSalud - Detalles del Producto</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+          rel="stylesheet"
+          xintegrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH"
+          crossorigin="anonymous">
+    <style>
+        body {
+            background-color: #f8f9fa; 
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+        .container {
+            background-color: #ffffff;
+            border-radius: 8px;
+            box-shadow: 0 0 15px rgba(0, 0, 0, 0.1);
+            padding: 30px;
+            max-width: 500px;
+        }
+        h2 {
+            color: #0056b3;
+            margin-bottom: 25px;
+            text-align: center;
+            font-weight: bold;
+        }
+        .detail-item {
+            margin-bottom: 15px;
+        }
+        .detail-item strong {
+            color: #495057;
+        }
+        .btn-back {
+            background-color: #6c757d;
+            border-color: #6c757d;
+        }
+        .btn-back:hover {
+            background-color: #5a6268;
+            border-color: #5a6268;
+        }
+        .product-detail-image {
+            max-width: 100%;
+            height: auto;
+            display: block;
+            margin: 20px auto;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2 class="mb-4">Detalles del Producto</h2>
+
+        <div th:if="${producto}">
+        	<div th:if="${producto.rutaImagen != null and !producto.rutaImagen.isEmpty()}">
+                <img th:src="${producto.rutaImagen}" alt="Imagen del producto" class="product-detail-image">
+            </div>
+            <div th:unless="${producto.rutaImagen != null and !producto.rutaImagen.isEmpty()}" class="text-center text-muted mb-3">
+                No hay imagen disponible.
+            </div>
+            <div class="detail-item">
+                <strong>ID:</strong> <span th:text="${producto.idProducto}"></span>
+            </div>
+            <div class="detail-item">
+                <strong>Nombre:</strong> <span th:text="${producto.nombre}"></span>
+            </div>
+            <div class="detail-item">
+                <strong>Descripción:</strong> <span th:text="${producto.descripcion}"></span>
+            </div>
+            <div class="detail-item">
+                <strong>Categoría:</strong> <span th:text="${producto.categoria != null ? producto.categoria.nombre : 'Sin categoría'}"></span>
+            </div>
+            <div class="detail-item">
+                <strong>Precio:</strong> <span th:text="${#numbers.formatDecimal(producto.precio, 1, 2)}"></span>
+            </div>
+            <div class="detail-item">
+                <strong>Stock:</strong> <span th:text="${producto.stock}"></span>
+            </div>
+            <div class="detail-item">
+                <strong>Fecha de Vencimiento:</strong> <span th:text="${#temporals.format(producto.fechaVencimiento, 'dd/MM/yyyy')}"></span>
+            </div>
+        </div>
+        <div th:unless="${producto}">
+            <p class="text-center text-danger">Producto no encontrado.</p>
+        </div>
+
+        <div class="text-center mt-4">
+            <a th:href="@{/web/productos/lista}" class="btn btn-back btn-lg">Volver a la Lista</a>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+            integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
+            crossorigin="anonymous"></script>
+</body>
+</html>

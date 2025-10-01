@@ -1,0 +1,50 @@
+@startuml
+	package "org.inkasalud.controller" {
+	  class ProductoWebController <<Controller>> {
+	  		
+	  }
+	}
+	
+	package "org.inkasalud.usecase" {
+	  interface ProductoUseCase <<UseCase>> {
+	  		--Methods--
+			+ Registrar(Producto , MultipartFil , Long)
+			+ Actualizar(Long , Producto , MultipartFile , Long)
+			+ Listar()
+			+ BuscarPorId(Long)
+			+ EliminarPorId(Long)
+			+ BuscarPorNombre(String)
+			+ BuscarPorStockMenorQue(Integer)
+			+ BuscarPorPrecioEntr(Double , Double)
+			+ BuscarPorNombreExacto(String)
+		}
+	}
+	
+	package "org.inkasalud.model" {
+	  class ProductoModel <<Service>>
+	}
+	
+	package "org.inkasalud.persistence" {
+	  interface ProductoRepository <<Repository>>
+	}
+	
+	package "org.inkasalud.entity.bean" {
+	  class Producto {
+	    - idProducto : Long
+	    - nombre : String
+	    - descripcion : String
+	    - precio : Double
+	    - stock : Integer
+	    - fecha_vencimiento : LocalDate
+	    - ruta_imagen : String
+	    - idCategoria : Categoria
+	  }
+	}
+	
+	'Relaciones entre capas
+	ProductoWebController --> ProductoUseCase : usa
+	ProductoModel ..|> ProductoUseCase : implementa
+	ProductoModel --> ProductoRepository : usa
+	ProductoRepository --> Producto : gestiona
+	
+@enduml

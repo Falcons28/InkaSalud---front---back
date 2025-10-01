@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Iniciar sesión - InkaSalud</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        body {
+            /* Imagen de fondo */
+            background: url("https://mejorconsalud.as.com/wp-content/uploads/2023/10/tecnologia-medica.jpg") no-repeat center center fixed;
+            background-size: cover;
+
+            /* Centrado del modal */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .login-modal {
+            background-color: #fff;
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            padding: 30px 30px 20px;
+            max-width: 400px;
+            width: 100%;
+        }
+
+        .login-modal .form-label {
+            font-weight: 600;
+        }
+
+        .btn-social {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            border: 1px solid #ccc;
+            background-color: white;
+            width: 100%;
+            margin-bottom: 10px;
+        }
+
+        .btn-social img {
+            width: 20px;
+            height: 20px;
+        }
+
+        .error-text {
+            color: #dc3545;
+            font-size: 0.9rem;
+            margin-bottom: 10px;
+        }
+
+        .form-title {
+            font-size: 1.4rem;
+            font-weight: bold;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+<body>
+<div class="login-modal">
+    <div class="form-title">Iniciar sesión</div>
+
+    <form th:action="@{/login}" method="post" th:object="${usuario}">
+        <div class="mb-3">
+            <label for="username" class="form-label">Usuario</label>
+            <input type="text" th:field="*{username}" id="username" class="form-control" placeholder="Ingresa tu usuario" required>
+        </div>
+
+        <div class="mb-4">
+            <label for="password" class="form-label">Contraseña</label>
+            <input type="password" th:field="*{password}" id="password" class="form-control" placeholder="Ingresa tu contraseña" required>
+        </div>
+
+        <button type="submit" class="btn btn-primary w-100">Entrar</button>
+    </form>
+
+    <div class="text-center mb-3 text-muted">Otras opciones para ingresar</div>
+
+    <button class="btn btn-social">
+        <img src="https://cdn.jsdelivr.net/npm/simple-icons@v9/icons/facebook.svg" alt="Facebook">
+        Ingresa con Facebook
+    </button>
+
+    <button class="btn btn-social">
+        <img src="https://cdn.jsdelivr.net/npm/simple-icons@v9/icons/google.svg" alt="Google">
+        Ingresa con Google
+    </button>
+
+    <button class="btn btn-social">
+        <img src="https://cdn.jsdelivr.net/npm/simple-icons@v9/icons/apple.svg" alt="Apple">
+        Ingresa con Apple
+    </button>
+
+    <div class="text-center mt-3">
+        <small class="text-muted">© 2025 InkaSalud</small>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

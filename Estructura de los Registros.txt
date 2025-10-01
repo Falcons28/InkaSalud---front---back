@@ -1,0 +1,32 @@
+
+Crear la base de datos inkasalud
+
+En el Postman usar al registrar : Body - raw y JSON
+
+Para registrar Farmaceutico
+
+{
+        "nombre": "Juan",
+        "apellido": "Perez",
+        "edad": 35,
+        "estado": "practicante"
+}
+
+El estado es practicante , contratado 
+
+Para registrar Cliente
+
+{
+        "nombre": "Pepe",
+	"apellido": "Cabero"
+}
+
+Para registrar Ventas 
+
+{
+  "idCliente": 1,
+  "idFarmaceutico": 1,
+  "total": 100.5
+}
+
+Los clientes o farmaceuticos dependen de cuantos existan , la fecha de venta se asigna automaticamente.
